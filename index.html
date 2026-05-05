@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity 9 | Premium JavaScript Prompt</title>
+
+    <style>
+        /* RESET */
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI', sans-serif;
+        }
+
+        /* BODY BACKGROUND */
+        body{
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:
+                linear-gradient(rgba(0,0,0,0.85), rgba(10,15,30,0.9)),
+                url(images/wowers.jpg);
+            background-size:300% 300%;
+            background-position:center;
+            animation:bgMove 35s ease infinite;
+            color:#e6e6e6;
+        }
+
+        @keyframes bgMove{
+            0%{background-position:0% 50%;}
+            50%{background-position:100% 50%;}
+            100%{background-position:0% 50%;}
+        }
+
+        /* MAIN CARD */
+        .container{
+            background:rgba(15,20,35,0.75);
+            padding:50px;
+            width:90%;
+            max-width:600px;
+            text-align:center;
+            border-radius:20px;
+            backdrop-filter:blur(12px);
+            border:1px solid rgba(138,164,255,0.15);
+            box-shadow:0 10px 35px rgba(0,0,0,0.5);
+            transition:0.4s;
+        }
+
+        .container:hover{
+            transform:translateY(-8px);
+            box-shadow:0 0 30px rgba(138,164,255,0.25);
+        }
+
+        /* TITLE */
+        h2{
+            font-size:2.2rem;
+            color:#8aa4ff;
+            margin-bottom:15px;
+            text-shadow:0 0 10px rgba(138,164,255,0.4);
+        }
+
+        /* DESCRIPTION */
+        p{
+            font-size:1.1rem;
+            color:#cfcfcf;
+            margin-top:20px;
+            min-height:40px;
+        }
+
+        /* BUTTON */
+        button{
+            margin-top:25px;
+            padding:14px 30px;
+            border:none;
+            border-radius:35px;
+            background:linear-gradient(45deg,#111827,#8aa4ff);
+            color:white;
+            font-size:1rem;
+            font-weight:bold;
+            cursor:pointer;
+            transition:0.35s;
+            box-shadow:0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        button:hover{
+            transform:scale(1.05);
+            box-shadow:0 0 20px rgba(138,164,255,0.4);
+            background:linear-gradient(45deg,#8aa4ff,#111827);
+        }
+
+        /* FOOTER TEXT */
+        .footer{
+            margin-top:25px;
+            font-size:0.9rem;
+            color:#888;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:600px){
+            .container{
+                padding:35px 25px;
+            }
+
+            h2{
+                font-size:1.8rem;
+            }
+
+            button{
+                width:100%;
+            }
+        }
+    </style>
+
+    <script>
+        function myFunction(){
+            let fullName = prompt("Full name:", "Enter full name here:");
+            let txt;
+
+            if(fullName == null || fullName == ""){
+                txt = "⚠️ The field is required!";
+            } else {
+                txt = "👋 Hello, " + fullName + "! How are you today?";
+            }
+
+            document.getElementById("demo").innerHTML = txt;
+        }
+    </script>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>JavaScript Prompt</h2>
+
+        <button onclick="myFunction()">Click Here!</button>
+
+        <p id="demo"></p>
+
+        <div class="footer">
+            Premium Activity 9 Design | Ethienne Ribo
+        </div>
+    </div>
+
+</body>
+</html>
